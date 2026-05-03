@@ -1,0 +1,17 @@
+{
+  "name": "Sprachbausteine Teil 1",
+  "short_name": "Sprachbausteine",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "Interaktive Telc B1 Sprachbausteine Teil 1 Übung",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

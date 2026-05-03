@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sprachbausteine" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Sprachbausteine Teil 1</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(145deg, #e0f2fe, #0f172a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
+      color: #0f172a;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    header {
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 25px;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      opacity: 0.82;
+      font-size: 14px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.97);
+      border-radius: 28px;
+      box-shadow: 0 22px 50px rgba(0,0,0,0.28);
+      padding: 24px;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .number {
+      font-weight: 900;
+      background: #0f172a;
+      color: white;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+
+    .score {
+      font-weight: 800;
+      color: #1e3a8a;
+      font-size: 14px;
+    }
+
+    .sentence {
+      font-size: clamp(21px, 5.4vw, 30px);
+      line-height: 1.35;
+      font-weight: 750;
+      margin: 20px 0;
+    }
+
+    .gap {
+      color: #1d4ed8;
+      border-bottom: 3px solid #1d4ed8;
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+
+    .options {
+      display: grid;
+      gap: 11px;
+      margin-top: 18px;
+    }
+
+    .option {
+      width: 100%;
+      border: 2px solid #d1d5db;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 21px;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: none;
+      transition: 0.18s ease;
+    }
+
+    .option:active {
+      transform: scale(0.98);
+    }
+
+    .option.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+    }
+
+    .option.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    .feedback {
+      min-height: 28px;
+      font-size: 17px;
+      font-weight: 900;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .feedback.ok {
+      color: #16a34a;
+    }
+
+    .feedback.bad {
+      color: #dc2626;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .control-btn {
+      border: none;
+      border-radius: 18px;
+      background: white;
+      color: #1e3a8a;
+      font-weight: 900;
+      font-size: 15px;
+      padding: 15px 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      cursor: pointer;
+    }
+
+    .control-btn:active {
+      transform: scale(0.97);
+    }
+
+    .small {
+      text-align: center;
+      color: white;
+      font-size: 12px;
+      opacity: 0.75;
+      line-height: 1.35;
+    }
+
+    @media (max-height: 710px) {
+      .app {
+        gap: 8px;
+      }
+
+      .card {
+        min-height: 390px;
+        padding: 18px;
+      }
+
+      .sentence {
+        font-size: clamp(19px, 5vw, 26px);
+        margin: 12px 0;
+      }
+
+      .option {
+        padding: 13px;
+        font-size: 19px;
+      }
+
+      .small {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <header>
+      <h1>Sprachbausteine Teil 1</h1>
+      <div class="subtitle">Telc B1 · Multiple Choice</div>
+    </header>
+
+    <section class="card">
+      <div>
+        <div class="topline">
+          <div class="number" id="number"></div>
+          <div class="score" id="score"></div>
+        </div>
+
+        <div class="sentence" id="sentence"></div>
+
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+
+      <div class="controls">
+        <button class="control-btn" onclick="prevTask()">← Zurück</button>
+        <button class="control-btn" onclick="nextTask()">Weiter →</button>
+        <button class="control-btn" onclick="restart()">Neu starten</button>
+        <button class="control-btn" onclick="shuffleTasks()">Mischen</button>
+      </div>
+    </section>
+
+    <div class="small">
+      Auf dem Handy öffnen → Teilen → „Zum Home-Bildschirm“.
+    </div>
+  </main>
+
+  <script>
+    let tasks = [
+      {
+        n: 1,
+        sentence: "Wir können es gar nicht glauben, dass wir ____ acht Wochen umgezogen sind.",
+        options: ["um", "mit", "vor"],
+        answer: "vor"
+      },
+      {
+        n: 2,
+        sentence: "Es ist schon alles fast so, wie wir ____ das vorgestellt haben.",
+        options: ["euch", "sie", "uns"],
+        answer: "uns"
+      },
+      {
+        n: 3,
+        sentence: "Es hat natürlich einige Zeit ____, bis alles fertig war.",
+        options: ["brauchst", "brauchen", "gebraucht"],
+        answer: "gebraucht"
+      },
+      {
+        n: 4,
+        sentence: "Wir haben natürlich zuerst die Farben für die verschiedenen Zimmer ____.",
+        options: ["bestellt", "bestellen", "bestellte"],
+        answer: "bestellt"
+      },
+      {
+        n: 5,
+        sentence: "Aber unser Sohn ____ sich für sein Zimmer eine Neonfarbe ausgesucht.",
+        options: ["ist", "wollte", "hat"],
+        answer: "hat"
+      },
+      {
+        n: 6,
+        sentence: "Wir mussten uns erstmal ____ gewöhnen, denn es ist sehr grell geworden.",
+        options: ["stets", "über", "daran"],
+        answer: "daran"
+      },
+      {
+        n: 7,
+        sentence: "Jetzt warte ich noch auf die neue Küche, ____ wir gekauft haben.",
+        options: ["die", "diese", "dieser"],
+        answer: "die"
+      },
+      {
+        n: 8,
+        sentence: "Sie soll in der ____ Woche kommen.",
+        options: ["letzten", "vorübergehenden", "nächsten"],
+        answer: "nächsten"
+      },
+      {
+        n: 9,
+        sentence: "Sobald sie da ist, möchten wir Sie mit der ganzen Familie herzlich ____ Abendessen einladen.",
+        options: ["diesen", "zum", "zu"],
+        answer: "zum"
+      },
+      {
+        n: 10,
+        sentence: "Trotz der etwas größeren Distanz hoffen wir, dass Sie uns nun öfters in ____ neuen Wohnung besuchen kommen.",
+        options: ["eurer", "uns", "unserer"],
+        answer: "unserer"
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = Array(tasks.length).fill(false);
+
+    const numberEl = document.getElementById("number");
+    const scoreEl = document.getElementById("score");
+    const sentenceEl = document.getElementById("sentence");
+    const optionsEl = document.getElementById("options");
+    const feedbackEl = document.getElementById("feedback");
+
+    function render() {
+      const task = tasks[current];
+
+      numberEl.textContent = `Lücke ${task.n}`;
+      scoreEl.textContent = `Punkte: ${score} / ${tasks.length}`;
+
+      sentenceEl.innerHTML = task.sentence.replace("____", "<span class='gap'>____</span>");
+      optionsEl.innerHTML = "";
+      feedbackEl.textContent = "";
+      feedbackEl.className = "feedback";
+
+      task.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = `${String.fromCharCode(97 + index)}) ${option}`;
+        btn.onclick = () => chooseAnswer(btn, option);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function chooseAnswer(button, selected) {
+      const task = tasks[current];
+      const allButtons = document.querySelectorAll(".option");
+
+      allButtons.forEach(btn => btn.disabled = true);
+
+      allButtons.forEach(btn => {
+        if (btn.textContent.includes(task.answer)) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (selected === task.answer) {
+        button.classList.add("correct");
+        feedbackEl.textContent = "Richtig!";
+        feedbackEl.classList.add("ok");
+
+        if (!answered[current]) {
+          score++;
+          answered[current] = true;
+        }
+      } else {
+        button.classList.add("wrong");
+        feedbackEl.textContent = "Leider falsch.";
+        feedbackEl.classList.add("bad");
+      }
+
+      scoreEl.textContent = `Punkte: ${score} / ${tasks.length}`;
+    }
+
+    function nextTask() {
+      current = (current + 1) % tasks.length;
+      render();
+    }
+
+    function prevTask() {
+      current = (current - 1 + tasks.length) % tasks.length;
+      render();
+    }
+
+    function restart() {
+      current = 0;
+      score = 0;
+      answered = Array(tasks.length).fill(false);
+      render();
+    }
+
+    function shuffleTasks() {
+      for (let i = tasks.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tasks[i], tasks[j]] = [tasks[j], tasks[i]];
+      }
+      current = 0;
+      score = 0;
+      answered = Array(tasks.length).fill(false);
+      render();
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
